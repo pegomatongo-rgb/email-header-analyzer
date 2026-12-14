@@ -5,7 +5,7 @@
     "ghcr.io/devcontainers/features/sshd:1": {}
   },
   "postCreateCommand": "python -m venv .venv && .venv/bin/pip install --quiet --disable-pip-version-check -r requirements.txt",
-  "postStartCommand": "nohup bash .devcontainer/start.sh > /tmp/analyzer.log 2>&1 &",
+  "postStartCommand": "setsid nohup bash .devcontainer/start.sh > /tmp/analyzer.log 2>&1 < /dev/null &",
   "postAttachCommand": {
     "analyzer": "bash .devcontainer/start.sh --attach"
   },
