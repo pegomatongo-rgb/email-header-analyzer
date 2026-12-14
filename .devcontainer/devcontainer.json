@@ -1,0 +1,23 @@
+{
+  "name": "Email Threat Analyzer",
+  "image": "mcr.microsoft.com/devcontainers/python:3-3.14",
+  "postCreateCommand": "python -m venv .venv && .venv/bin/pip install --quiet --disable-pip-version-check -r requirements.txt",
+  "postAttachCommand": {
+    "analyzer": "bash .devcontainer/start.sh"
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Email Threat Analyzer",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

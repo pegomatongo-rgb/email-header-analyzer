@@ -1,5 +1,7 @@
 # 🛡️ Email Threat Analyzer: Phishing Email Header Analyzer & Visualizer
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pegomatongo-rgb/email-header-analyzer?quickstart=1)
+
 Paste raw email headers and get an instant phishing triage report: the real
 origin of the message vs. what the `From:` line claims, hand-evaluated
 **SPF / DKIM / DMARC** against live DNS, IP geolocation + ASN ownership for
@@ -24,7 +26,13 @@ MxToolbox or Microsoft Message Header Analyzer.
 | **Journey map** | Leaflet map with numbered hops; the red marker is the real origin. |
 | **Risk score** | 0–100 score with an itemised list of reasons (auth failures, Reply-To/Return-Path mismatch, display-name spoofing, hosting/proxy origin…). |
 
-## Quick start
+## Try it online (no install)
+
+Click **Open in GitHub Codespaces** above (you need a free GitHub account). GitHub starts a copy of the project in the cloud, installs everything and opens the analyzer in a new tab. Click **Load sample → Spoofed sender**, then **Analyze Threat**. The first start takes a minute or two. If the tab doesn't open by itself, open the **Ports** tab and click the globe icon next to port 8000.
+
+The codespace runs on your own free monthly Codespaces hours, stops by itself after 30 minutes without use, and can be deleted at [github.com/codespaces](https://github.com/codespaces).
+
+## Run it on your own computer
 
 ```bash
 git clone https://github.com/pegomatongo-rgb/email-header-analyzer.git
