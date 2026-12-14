@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Threat Analyzer</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🛡️ Email Threat Analyzer</h1>
+        <p>Phishing Detection | SPF · DKIM · DMARC | Email Journey Map | OSINT</p>
+    </div>
+
+    <div class="input-card">
+        <div class="input-head">
+            <h2>Email Headers</h2>
+            <div class="samples">
+                <span>Load sample:</span>
+                <button class="link-btn" data-sample="phish">Spoofed sender</button>
+                <button class="link-btn" data-sample="legit">Legitimate Gmail</button>
+            </div>
+        </div>
+
+        <textarea id="headers" spellcheck="false"
+            placeholder="Paste raw email headers here (Gmail: ⋮ → Show original · Outlook: File → Properties → Internet headers)"></textarea>
+
+        <button id="analyze-btn" class="primary">Analyze Threat</button>
+        <p id="error" class="error hidden"></p>
+    </div>
+
+    <div id="report" class="hidden">
+
+        <div class="stats">
+            <div class="card">
+                <h3>Risk Score</h3>
+                <span id="risk-score">--</span>
+                <div class="meter"><div id="risk-bar"></div></div>
+            </div>
+            <div class="card">
+                <h3>Verdict</h3>
+                <span id="verdict">--</span>
+            </div>
+            <div class="card">
+                <h3>SPF</h3>
+                <span id="spf-status" class="badge">--</span>
+            </div>
+            <div class="card">
+                <h3>DKIM</h3>
+                <span id="dkim-status" class="badge">--</span>
+            </div>
+            <div class="card">
+                <h3>DMARC</h3>
+                <span id="dmarc-status" class="badge">--</span>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="report-card">
+                <h2>Claimed vs. Actual Sender</h2>
+                <table class="kv" id="identity"></table>
+            </div>
+            <div class="report-card">
+                <h2>Why this score?</h2>
+                <ul id="reasons" class="reasons"></ul>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <h2>Email Journey Map</h2>
+            <p class="muted">Numbered markers follow the message hop by hop; the <span class="bad">red</span> marker is the real origin (first public IP). Private/internal hops can't be located and are listed below only.</p>
+            <div id="map"></div>
+        </div>
+
+        <div class="report-card">
+            <h2>Received Hops</h2>
+            <div class="table-wrap">
+                <table class="hops">
+                    <thead>
+                        <tr><th>#</th><th>From</th><th>By</th><th>IP</th><th>Location</th><th>ASN / Owner</th><th>Delay</th></tr>
+                    </thead>
+                    <tbody id="hops"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <h2>Authentication Details</h2>
+            <div id="auth-details" class="auth-details"></div>
+        </div>
+
+        <div class="report-card">
+            <details>
+                <summary>Raw JSON response</summary>
+                <pre id="results"></pre>
+            </details>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="samples.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
